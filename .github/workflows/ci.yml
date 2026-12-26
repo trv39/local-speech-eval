@@ -14,10 +14,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install core test dependencies
+          cache: "pip"
+          cache-dependency-path: ".github/workflows/ci.yml"
+      - name: Install test dependencies (CPU-only torch + Silero ONNX)
         run: |
           python -m pip install --upgrade pip
-          pip install pytest numpy scipy soundfile jiwer psutil
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install pytest numpy scipy soundfile jiwer psutil onnxruntime silero-vad
       - name: Run unit tests
         env:
           PYTHONPATH: src
