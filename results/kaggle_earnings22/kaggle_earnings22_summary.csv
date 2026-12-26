@@ -1,0 +1,3 @@
+engine,model_name,compute_type,device,dataset,utterances,total_audio_sec,total_stt_sec,corpus_wer,corpus_cer,substitutions,deletions,insertions,ref_words,corpus_rtf,raw_entity_precision,raw_entity_recall,raw_entity_f1,corrected_entity_precision,corrected_entity_recall,corrected_entity_f1,entity_f1_gain,ref_entities,platform
+faster-whisper,tiny.en,float16,Tesla T4,earnings22_chunked,57390,415567.21,2865.654,0.299,0.1944,138914,97909,67647,1018132,0.0069,0.8776,0.7623,0.8159,0.8781,0.7627,0.8163,0.0004,18171,Linux-x86_64
+faster-whisper,base.en,float16,Tesla T4,earnings22_chunked,57390,415567.21,4286.105,0.2987,0.2054,105742,98669,99746,1018132,0.0103,0.8891,0.8226,0.8546,0.8894,0.8231,0.8549,0.0004,18171,Linux-x86_64

@@ -1,0 +1,7 @@
+engine,model_variant,voice,mode,length_bucket,runs,mean_chars,mean_audio_sec,median_ttfa_sec,p95_ttfa_sec,median_total_sec,median_rtf,p95_rtf,peak_rss_mb
+kokoro-onnx,int8,af_sarah,whole,short,9,61.0,4.196,0.4032,0.4957,0.4033,0.1044,0.1051,552.5
+kokoro-onnx,int8,af_sarah,whole,medium,6,277.5,18.325,1.6136,1.6793,1.6137,0.0885,0.0904,1223.1
+kokoro-onnx,int8,af_sarah,whole,long,6,558.5,37.342,3.2225,3.4199,3.2226,0.0866,0.087,1351.2
+kokoro-onnx,int8,af_sarah,sentence_stream,short,9,61.0,4.196,0.4093,0.4874,0.4094,0.1033,0.1075,1352.0
+kokoro-onnx,int8,af_sarah,sentence_stream,medium,6,277.5,17.966,0.518,0.6365,1.7382,0.0971,0.0982,1365.6
+kokoro-onnx,int8,af_sarah,sentence_stream,long,6,558.5,36.917,0.4592,0.6265,3.4625,0.0938,0.0947,1365.8

@@ -1,0 +1,5 @@
+strategy,model_name,utterances,total_audio_sec,corpus_wer,corpus_cer,substitutions,deletions,insertions,insertion_rate,ref_words,loop_utterances,severe_ins_utts_10plus,entity_f1,mean_speech_ratio,corpus_rtf,platform
+baseline,base.en,200,1159.25,0.1942,0.1169,277,254,104,0.0318,3270,0,1,0.7755,1.0,0.0103,Darwin-arm64
+trim_loops,base.en,200,1159.25,0.1942,0.1169,277,254,104,0.0318,3270,0,1,0.7755,1.0,0.0103,Darwin-arm64
+vad_0.35,base.en,200,1159.25,0.2012,0.124,274,268,116,0.0355,3270,1,1,0.7921,0.9162,0.0117,Darwin-arm64
+vad_0.35_plus_trim,base.en,200,1159.25,0.1927,0.1167,274,268,88,0.0269,3270,0,0,0.7921,0.9162,0.0117,Darwin-arm64

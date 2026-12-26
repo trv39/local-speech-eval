@@ -1,0 +1,709 @@
+{
+  "processed_rows": 57391,
+  "skipped_empty": 1,
+  "models": {
+    "tiny.en": {
+      "model_name": "tiny.en",
+      "compute_type": "float16",
+      "device": "Tesla T4",
+      "utterances": 57390,
+      "total_audio_sec": 415567.21306250285,
+      "total_stt_sec": 2865.654252829984,
+      "sub": 138914,
+      "del": 97909,
+      "ins": 67647,
+      "ref_w": 1018132,
+      "csub": 284966,
+      "cdel": 461183,
+      "cins": 314368,
+      "ref_c": 5456644,
+      "raw_tp": 13851,
+      "raw_fp": 1932,
+      "raw_fn": 4320,
+      "raw_ref_ent": 18171,
+      "cor_tp": 13875,
+      "cor_fp": 1927,
+      "cor_fn": 4318,
+      "cor_ref_ent": 18193,
+      "wer_buckets": {
+        "exact_0": {
+          "tp": 959,
+          "fp": 17,
+          "fn": 14,
+          "n": 6746
+        },
+        "low_0_15": {
+          "tp": 4162,
+          "fp": 219,
+          "fn": 458,
+          "n": 10897
+        },
+        "mid_15_35": {
+          "tp": 6167,
+          "fp": 653,
+          "fn": 1601,
+          "n": 19956
+        },
+        "high_35_plus": {
+          "tp": 2563,
+          "fp": 1043,
+          "fn": 2247,
+          "n": 19791
+        }
+      }
+    },
+    "base.en": {
+      "model_name": "base.en",
+      "compute_type": "float16",
+      "device": "Tesla T4",
+      "utterances": 57390,
+      "total_audio_sec": 415567.21306250285,
+      "total_stt_sec": 4286.105320844978,
+      "sub": 105742,
+      "del": 98669,
+      "ins": 99746,
+      "ref_w": 1018132,
+      "csub": 210025,
+      "cdel": 443975,
+      "cins": 466544,
+      "ref_c": 5456644,
+      "raw_tp": 14948,
+      "raw_fp": 1865,
+      "raw_fn": 3223,
+      "raw_ref_ent": 18171,
+      "cor_tp": 14974,
+      "cor_fp": 1862,
+      "cor_fn": 3219,
+      "cor_ref_ent": 18193,
+      "wer_buckets": {
+        "exact_0": {
+          "tp": 1318,
+          "fp": 21,
+          "fn": 21,
+          "n": 7846
+        },
+        "low_0_15": {
+          "tp": 5453,
+          "fp": 315,
+          "fn": 511,
+          "n": 13074
+        },
+        "mid_15_35": {
+          "tp": 6124,
+          "fp": 710,
+          "fn": 1314,
+          "n": 19917
+        },
+        "high_35_plus": {
+          "tp": 2053,
+          "fp": 819,
+          "fn": 1377,
+          "n": 16553
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "sample_id": "4483589_461",
+      "model_name": "tiny.en",
+      "utt_wer": 0.1333,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "I just, just curious to get your sense on, on kind of visibility of, of this business because it's obviously been very Q4 loaded over the last couple of years.",
+      "hypothesis": "I just just curious to get your sense on one kind of visibility of this business because it's obviously been very few-four-loaded over the last couple of years.",
+      "hypothesis_corrected": "I just just curious to get your sense on one kind of visibility of this business because it's obviously been very few-four-loaded over the last couple of years."
+    },
+    {
+      "sample_id": "4483589_461",
+      "model_name": "base.en",
+      "utt_wer": 0.2667,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "I just, just curious to get your sense on, on kind of visibility of, of this business because it's obviously been very Q4 loaded over the last couple of years.",
+      "hypothesis": "I'm just curious to get your sense on the visibility of this business because it's obviously been very queue-for loaded over the last couple of years.",
+      "hypothesis_corrected": "I'm just curious to get your sense on the visibility of this business because it's obviously been very queue-for loaded over the last couple of years."
+    },
+    {
+      "sample_id": "4483589_657",
+      "model_name": "tiny.en",
+      "utt_wer": 0.3846,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "Could you please remind us what your expected impact may be in 2022?",
+      "hypothesis": "Could you please remind us what you expect, the impact may be?",
+      "hypothesis_corrected": "Could you please remind us what you expect, the impact may be?"
+    },
+    {
+      "sample_id": "4483589_657",
+      "model_name": "base.en",
+      "utt_wer": 0.3077,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "Could you please remind us what your expected impact may be in 2022?",
+      "hypothesis": "Could you please remind us what you expect the impact may be in",
+      "hypothesis_corrected": "Could you please remind us what you expect the impact may be in"
+    },
+    {
+      "sample_id": "4483589_723",
+      "model_name": "tiny.en",
+      "utt_wer": 0.3077,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "For the fourth quarter you can image for the enterprise was significantly higher.",
+      "hypothesis": "for the fourth water you can imagine for the enterprise of a significantly higher.",
+      "hypothesis_corrected": "for the fourth water you can imagine for the enterprise of a significantly higher."
+    },
+    {
+      "sample_id": "4483589_723",
+      "model_name": "base.en",
+      "utt_wer": 0.2308,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "For the fourth quarter you can image for the enterprise was significantly higher.",
+      "hypothesis": "for the fourth water you can imagine for the enterprise, for significantly higher.",
+      "hypothesis_corrected": "for the fourth water you can imagine for the enterprise, for significantly higher."
+    },
+    {
+      "sample_id": "4483589_701",
+      "model_name": "tiny.en",
+      "utt_wer": 0.3913,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "Okay, uh, so on the AR side of things, I think we disclose at the capital markets day that an ATM basis, uh, operational workflows, billings were around 30 million, won three and that is subsidized substantially increase in the fourth quarter as you would expect.",
+      "hypothesis": "Thank you. So on the AR side of things, I think we just go at the capital market today that on the ATM base is operational workflows, building is around 13 million, and that has substantially increase in the fourth water as you would expect.",
+      "hypothesis_corrected": "Thank you. So on the AR side of things, I think we just go at the capital market today that on the ATM base is operational workflows, building is around 13 million, and that has substantially increase in the fourth water as you would expect."
+    },
+    {
+      "sample_id": "4483589_202",
+      "model_name": "tiny.en",
+      "utt_wer": 0.0909,
+      "raw_entity_f1": 0.8,
+      "corrected_entity_f1": 0.8,
+      "reference": "We came out at the high end of our pre release numbers with 257 million Euro adjusted EBITDA or a 47% margin.",
+      "hypothesis": "We came out at the high end of our pre-released numbers with 257 million euro adjusted EVDA or a 47% margin.",
+      "hypothesis_corrected": "We came out at the high end of our pre-released numbers with 257 million euro adjusted EVDA or a 47% margin."
+    },
+    {
+      "sample_id": "4483589_202",
+      "model_name": "base.en",
+      "utt_wer": 0.1818,
+      "raw_entity_f1": 0.8,
+      "corrected_entity_f1": 0.8,
+      "reference": "We came out at the high end of our pre release numbers with 257 million Euro adjusted EBITDA or a 47% margin.",
+      "hypothesis": "We came out at the high end of our previous numbers with \u20ac257 million adjusted EVDA or a 47% margin.",
+      "hypothesis_corrected": "We came out at the high end of our previous numbers with \u20ac257 million adjusted EVDA or a 47% margin."
+    },
+    {
+      "sample_id": "4483589_600",
+      "model_name": "tiny.en",
+      "utt_wer": 0.2222,
+      "raw_entity_f1": 0.6667,
+      "corrected_entity_f1": 0.6667,
+      "reference": "But I, what is not true is that enterprise is suppressing our margin that, uh, we have found the enterprise investments, back, back in the year so to say and ramped up our sales force and also our R&D, product management and the like.",
+      "hypothesis": "But what is not true is that enterprise is suppressing our march and that we have found the enterprise investments back in the years, so to say, and ramp up our Salesforce and also our R&D product management and the likes.",
+      "hypothesis_corrected": "But what is not true is that enterprise is suppressing our march and that we have found the enterprise investments back in the years, so to say, and ramp up our Salesforce and also our R&D product management and the likes."
+    },
+    {
+      "sample_id": "4483589_615",
+      "model_name": "tiny.en",
+      "utt_wer": 0.4167,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "Uh, now in margin, uh, you expressed it as having less confidence.",
+      "hypothesis": "Now in terms of marching, you expressed that as having less confidence.",
+      "hypothesis_corrected": "Now in terms of marching, you expressed that as having less confidence."
+    },
+    {
+      "sample_id": "4483589_615",
+      "model_name": "base.en",
+      "utt_wer": 0.3333,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "Uh, now in margin, uh, you expressed it as having less confidence.",
+      "hypothesis": "Now, in terms of marching, you expressed it as having less confidence.",
+      "hypothesis_corrected": "Now, in terms of marching, you expressed it as having less confidence."
+    },
+    {
+      "sample_id": "4483589_250",
+      "model_name": "base.en",
+      "utt_wer": 0.4444,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "Uh, EMEA contributed billings of 86 million up 60%.",
+      "hypothesis": "India contributed billings of 86 million up 16 percent.",
+      "hypothesis_corrected": "India contributed billings of 86 million up 16 percent."
+    },
+    {
+      "sample_id": "4483589_226",
+      "model_name": "tiny.en",
+      "utt_wer": 0.0811,
+      "raw_entity_f1": 0.6667,
+      "corrected_entity_f1": 0.6667,
+      "reference": "The quality performance of the net retention rate showed, uh, as I said, a strong improvement in the fourth quarter coming up 205% and therefore pushing the overall net retention rate for the full year to 98%.",
+      "hypothesis": "The quality performance of the net retention rate showed, as I said, a strong improvement in the fourth quarter coming up to 105% and therefore pushing the overall net retention rate for the full year to 98%.",
+      "hypothesis_corrected": "The quality performance of the net retention rate showed, as I said, a strong improvement in the fourth quarter coming up to 105% and therefore pushing the overall net retention rate for the full year to 98%."
+    },
+    {
+      "sample_id": "4483589_226",
+      "model_name": "base.en",
+      "utt_wer": 0.1081,
+      "raw_entity_f1": 0.6667,
+      "corrected_entity_f1": 0.6667,
+      "reference": "The quality performance of the net retention rate showed, uh, as I said, a strong improvement in the fourth quarter coming up 205% and therefore pushing the overall net retention rate for the full year to 98%.",
+      "hypothesis": "The quality performance of the net retention rate showed as I said a strong improvement in the fourth quarter coming up to 100-5% and therefore pushing the overall net retention rate for the full year to 98%.",
+      "hypothesis_corrected": "The quality performance of the net retention rate showed as I said a strong improvement in the fourth quarter coming up to 100-5% and therefore pushing the overall net retention rate for the full year to 98%."
+    },
+    {
+      "sample_id": "4483589_241",
+      "model_name": "tiny.en",
+      "utt_wer": 0.6154,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "However, uh, we clearly saw very good improvements com- especially compared against Q3.",
+      "hypothesis": "base however, nearly so very good improvement especially compared against",
+      "hypothesis_corrected": "base however, nearly so very good improvement especially compared against"
+    },
+    {
+      "sample_id": "4483589_241",
+      "model_name": "base.en",
+      "utt_wer": 0.3077,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "However, uh, we clearly saw very good improvements com- especially compared against Q3.",
+      "hypothesis": "However, Nick clearly saw very good improvements, especially compared against",
+      "hypothesis_corrected": "However, Nick clearly saw very good improvements, especially compared against"
+    },
+    {
+      "sample_id": "4483589_247",
+      "model_name": "tiny.en",
+      "utt_wer": 0.4,
+      "raw_entity_f1": 0.6667,
+      "corrected_entity_f1": 0.6667,
+      "reference": "Uh, billings in the fourth quarter grew by 24%, also benefiting from some currency tailwinds as the US dollar strengthened.",
+      "hypothesis": "uh... buildings in the fourth quarter crew by twenty four percent also benefiting from some currency tailwinds as the u.s. dollar strength",
+      "hypothesis_corrected": "uh... buildings in the fourth quarter crew by twenty four percent also benefiting from some currency tailwinds as the u.s. dollar strength"
+    },
+    {
+      "sample_id": "4483589_391",
+      "model_name": "tiny.en",
+      "utt_wer": 0.8,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "Anything, especially the fourth quarter?",
+      "hypothesis": "anything special in the false order.",
+      "hypothesis_corrected": "anything special in the false order."
+    },
+    {
+      "sample_id": "4483589_391",
+      "model_name": "base.en",
+      "utt_wer": 0.8,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "Anything, especially the fourth quarter?",
+      "hypothesis": "anything special, the false border no.",
+      "hypothesis_corrected": "anything special, the false border no."
+    },
+    {
+      "sample_id": "4483589_285",
+      "model_name": "tiny.en",
+      "utt_wer": 0.5,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "And therefore and now we've set ourselves a sustainable year and leverage target of roughly 1.5 times adjusted EBITDA.",
+      "hypothesis": "And therefore, now we have said our sales sustainable year-end leverage target of roughly 1.5 times the trusty EBDA.",
+      "hypothesis_corrected": "And therefore, now we have said our sales sustainable year-end leverage target of roughly 1.5 times the trusty EBDA."
+    },
+    {
+      "sample_id": "4483589_285",
+      "model_name": "base.en",
+      "utt_wer": 0.6,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "And therefore and now we've set ourselves a sustainable year and leverage target of roughly 1.5 times adjusted EBITDA.",
+      "hypothesis": "And therefore, now we have said our sustainable year-end leverage target of roughly 1.5 times I also trust the EBD-A.",
+      "hypothesis_corrected": "And therefore, now we have said our sustainable year-end leverage target of roughly 1.5 times I also trust the EBD-A."
+    },
+    {
+      "sample_id": "4483589_358",
+      "model_name": "tiny.en",
+      "utt_wer": 0.2222,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "Obviously, we've made this, uh, guidance now assuming roughly stable, uh, currency rates, uh, what we currently see.",
+      "hypothesis": "obviously we've made this guide now assuming roughly stable currency rates. What we currently see.",
+      "hypothesis_corrected": "obviously we've made this guide now assuming roughly stable currency rates. What we currently see."
+    },
+    {
+      "sample_id": "4483589_358",
+      "model_name": "base.en",
+      "utt_wer": 0.3889,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "Obviously, we've made this, uh, guidance now assuming roughly stable, uh, currency rates, uh, what we currently see.",
+      "hypothesis": "Obviously these mate guys now assuming roughly stable currency rates, what we currently see.",
+      "hypothesis_corrected": "Obviously these mate guys now assuming roughly stable currency rates, what we currently see."
+    },
+    {
+      "sample_id": "4483589_634",
+      "model_name": "tiny.en",
+      "utt_wer": 0.5,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.0,
+      "reference": "So, you're saying that there's almost no contribution from Upskill and uh, Viskupic, um, in Q4?",
+      "hypothesis": "And so you're saying that there is almost no contribution from upscale and this topic in.",
+      "hypothesis_corrected": "And so you're saying that there is almost no contribution from upscale and this topic in."
+    },
+    {
+      "sample_id": "4483589_268",
+      "model_name": "base.en",
+      "utt_wer": 0.1,
+      "raw_entity_f1": 0.6667,
+      "corrected_entity_f1": 1.0,
+      "reference": "A very strong cash conversion in the fourth quarter and also actually benefiting from lower CapEx and, and interest payments.",
+      "hypothesis": "a very strong cash conversion in the fourth quarter and also actually benefiting from lower cap x and interest payments",
+      "hypothesis_corrected": "a very strong cash conversion in the fourth quarter and also actually benefiting from lower capex and interest payments"
+    },
+    {
+      "sample_id": "4482249_170",
+      "model_name": "tiny.en",
+      "utt_wer": 0.1833,
+      "raw_entity_f1": 0.8,
+      "corrected_entity_f1": 1.0,
+      "reference": "Uh, you can see here, the underlying ABDA, the not very, uh, high, extraordinary items, financial reside Erina made a comment on therefore a strong operating cash flow, investing cash flow includes the two divisions that have been mentioned, um, and the significant, uh, investments and the CapEx ratio came in at where we basically projected it to come in.",
+      "hypothesis": "You can see here the underlying ABA, the not very extraordinary items, financial results, dynamite, a comment on therefore a strong operating cash flow, investing cash flow includes the two divisions that have been mentioned and the significant investments and the cap-ex ratio came in at where we basically projected it to come in.",
+      "hypothesis_corrected": "You can see here the underlying ABA, the not very extraordinary items, financial results, dynamite, a comment on therefore a strong operating cash flow, investing cash flow includes the two divisions that have been mentioned and the significant investments and the capex ratio came in at where we basically projected it to come in."
+    },
+    {
+      "sample_id": "4461799_634",
+      "model_name": "tiny.en",
+      "utt_wer": 0.4444,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 1.0,
+      "reference": "Um, we are seeing unit CapEx prices going up.",
+      "hypothesis": "We are seeing unit cap X-Pices going up.",
+      "hypothesis_corrected": "We are seeing unit capex-Pices going up."
+    },
+    {
+      "sample_id": "4485192_22",
+      "model_name": "tiny.en",
+      "utt_wer": 0.1143,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.6667,
+      "reference": "A reconciliation of the non GAAP financial measures to the most directly comparable GAAP measures is shown in our press release issued earlier today, which is available at the investor relations section of our website.",
+      "hypothesis": "A reconciliation of the non-gap financial measures to the most directly comparable cat measures is shown in our press release issue earlier today, which is available at the Industrial Relations section of our website.",
+      "hypothesis_corrected": "A reconciliation of the non-gaap financial measures to the most directly comparable cat measures is shown in our press release issue earlier today, which is available at the Industrial Relations section of our website."
+    },
+    {
+      "sample_id": "4485192_22",
+      "model_name": "base.en",
+      "utt_wer": 0.0571,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.6667,
+      "reference": "A reconciliation of the non GAAP financial measures to the most directly comparable GAAP measures is shown in our press release issued earlier today, which is available at the investor relations section of our website.",
+      "hypothesis": "A reconciliation of the non-GAP financial measures to the most directly comparable GAP measures is shown in our press release issued earlier today, which is available at the Investor Relations section of our website.",
+      "hypothesis_corrected": "A reconciliation of the non-gaap financial measures to the most directly comparable GAP measures is shown in our press release issued earlier today, which is available at the Investor Relations section of our website."
+    },
+    {
+      "sample_id": "4485192_20",
+      "model_name": "base.en",
+      "utt_wer": 0.3636,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 1.0,
+      "reference": "During this call, we refer to certain non GAAP financial measures.",
+      "hypothesis": "During this call, we refer to certain non-gap financial measures. These are the",
+      "hypothesis_corrected": "During this call, we refer to certain non-gaap financial measures. These are the"
+    },
+    {
+      "sample_id": "4443920_266",
+      "model_name": "base.en",
+      "utt_wer": 0.2826,
+      "raw_entity_f1": 0.75,
+      "corrected_entity_f1": 0.8889,
+      "reference": "Uh, my second question, uh, I assume that the, the, the OPEX, uh, to sales ratio has not fallen much as it is in the first quarter, um, in Poland, even the cross margin did not, did not fall as much, and EBITDA margin was stable.",
+      "hypothesis": "My second question, I assume that the op-ex to sales ratio has not fallen as much as it is in the first quarter in Poland, even the cross margin did not fall as much and a bit and margin was stable.",
+      "hypothesis_corrected": "My second question, I assume that the opex to sales ratio has not fallen as much as it is in the first quarter in Poland, even the cross margin did not fall as much and a bit and margin was stable."
+    },
+    {
+      "sample_id": "4468678_481",
+      "model_name": "base.en",
+      "utt_wer": 0.1818,
+      "raw_entity_f1": 0.6667,
+      "corrected_entity_f1": 1.0,
+      "reference": "But I, I'm, I'm struggling to see where the CapEx in the current assumptions is to get that kind of revenue growth.",
+      "hypothesis": "But I'm struggling to see where the cap X in the current assumptions is to get that kind of revenue growth.",
+      "hypothesis_corrected": "But I'm struggling to see where the capex in the current assumptions is to get that kind of revenue growth."
+    },
+    {
+      "sample_id": "4482110_13",
+      "model_name": "tiny.en",
+      "utt_wer": 0.1875,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 1.0,
+      "reference": "In addition, some of our remarks contain non GAAP financial measures as defined by the SEC.",
+      "hypothesis": "in addition some of our remarks contain non-gap financial measures that defined by the SEC So.",
+      "hypothesis_corrected": "in addition some of our remarks contain non-gaap financial measures that defined by the SEC So."
+    },
+    {
+      "sample_id": "4482110_13",
+      "model_name": "base.en",
+      "utt_wer": 2.0625,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 1.0,
+      "reference": "In addition, some of our remarks contain non GAAP financial measures as defined by the SEC.",
+      "hypothesis": "In addition, some of our remarks contain non-GAP financial measures that defined by the SEC. Alright. Let's go. Alright. Let's go. Alright. Let's go. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright.",
+      "hypothesis_corrected": "In addition, some of our remarks contain non-gaap financial measures that defined by the SEC. Alright. Let's go. Alright. Let's go. Alright. Let's go. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright. Alright."
+    },
+    {
+      "sample_id": "4469184_290",
+      "model_name": "tiny.en",
+      "utt_wer": 0.5,
+      "raw_entity_f1": 0.6667,
+      "corrected_entity_f1": 1.0,
+      "reference": "Um, thinking 2022, uh, what sort of cap ex, uh, quantum is budgeted, uh, for, for next year?",
+      "hypothesis": "I think in 2022, what sort of CapEx Quantum is budgeted for next year?",
+      "hypothesis_corrected": "I think in 2022, what sort of CapEx Quantum is budgeted for next year?"
+    },
+    {
+      "sample_id": "4469184_290",
+      "model_name": "base.en",
+      "utt_wer": 0.4444,
+      "raw_entity_f1": 0.6667,
+      "corrected_entity_f1": 1.0,
+      "reference": "Um, thinking 2022, uh, what sort of cap ex, uh, quantum is budgeted, uh, for, for next year?",
+      "hypothesis": "I'm thinking in 2022 what sort of CapEx quantum is budgeted for next year.",
+      "hypothesis_corrected": "I'm thinking in 2022 what sort of CapEx quantum is budgeted for next year."
+    },
+    {
+      "sample_id": "4466797_47",
+      "model_name": "base.en",
+      "utt_wer": 0.1111,
+      "raw_entity_f1": 0.6667,
+      "corrected_entity_f1": 1.0,
+      "reference": "Regarding operations, we continue with a strong performance with core OPEX per megawatt decreasing 3% year on year.",
+      "hypothesis": "Regarding operations, we continue with a strong performance with core op-ex per megawatt decreasing 3% year on year.",
+      "hypothesis_corrected": "Regarding operations, we continue with a strong performance with core opex per megawatt decreasing 3% year on year."
+    },
+    {
+      "sample_id": "4464164_248",
+      "model_name": "tiny.en",
+      "utt_wer": 0.4286,
+      "raw_entity_f1": 0.6667,
+      "corrected_entity_f1": 1.0,
+      "reference": "the the second one is um, are you having any deviation from cap X versus the- the- the expected uh, guidance?",
+      "hypothesis": "The second one is, I'm not having any deviation from capex versus the expected guidance.",
+      "hypothesis_corrected": "The second one is, I'm not having any deviation from capex versus the expected guidance."
+    },
+    {
+      "sample_id": "4481221_18",
+      "model_name": "base.en",
+      "utt_wer": 0.0909,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.8,
+      "reference": "A presentation of the most directly comparable financial measures calculated and presented in accordance with GAAP, and a reconciliation of such non GAAP measures, and of the differences between such non GAAP measures.",
+      "hypothesis": "A presentation of the most directly comparable financial measures calculated and presented in accordance with GAP and a reconciliation of such non-GAP measures and of the differences between such non-GAP measures.",
+      "hypothesis_corrected": "A presentation of the most directly comparable financial measures calculated and presented in accordance with GAP and a reconciliation of such non-gaap measures and of the differences between such non-gaap measures."
+    },
+    {
+      "sample_id": "4481221_15",
+      "model_name": "tiny.en",
+      "utt_wer": 0.2105,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 1.0,
+      "reference": "Some of the financial measures referred to during this call and the earnings release may include non GAAP measures.",
+      "hypothesis": "Some of the financial measures referred to during the school and the earnings release may include non gap.",
+      "hypothesis_corrected": "Some of the financial measures referred to during the school and the earnings release may include non-gaap."
+    },
+    {
+      "sample_id": "4473238_24",
+      "model_name": "base.en",
+      "utt_wer": 0.5294,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.6667,
+      "reference": "RLX's press release contains a reconciliation of the unaudited non- GAAP measures to the unaudited GAAP measures.",
+      "hypothesis": "press release, constraints, and reconciliation of the unordered non-GAP measures to the unordered GAP measures. I will...",
+      "hypothesis_corrected": "press release, constraints, and reconciliation of the unordered non-gaap measures to the unordered GAP measures. I will..."
+    },
+    {
+      "sample_id": "4473238_23",
+      "model_name": "base.en",
+      "utt_wer": 0.1481,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.6667,
+      "reference": "Please note that RLX Technology's earnings press release and this conference call include discussions of unaudited GAAP financial measures, as well as unaudited non GAAP financial measures.",
+      "hypothesis": "Please note that RX Technologies Earnings Press release and this conference call include discussions of unaudited gap financial measures as well as unaudited non-gap financial measures.",
+      "hypothesis_corrected": "Please note that RX Technologies Earnings Press release and this conference call include discussions of unaudited gap financial measures as well as unaudited non-gaap financial measures."
+    },
+    {
+      "sample_id": "4470253_331",
+      "model_name": "tiny.en",
+      "utt_wer": 0.1538,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.6667,
+      "reference": "So we know some of the cost and they are included in our annual CapEx budgets, other costs, uh, especially those that we're looking at in the context of 2050, still need to go through the R & D phase.",
+      "hypothesis": "So we know some of the costs and they are included in our annual GAPIX budgets are the costs, especially those that were looking at in the context of 2050 still need to go through the R&D phase.",
+      "hypothesis_corrected": "So we know some of the costs and they are included in our annual GAPIX budgets are the costs, especially those that were looking at in the context of 2050 still need to go through the R&D phase."
+    },
+    {
+      "sample_id": "4470253_331",
+      "model_name": "base.en",
+      "utt_wer": 0.0769,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.6667,
+      "reference": "So we know some of the cost and they are included in our annual CapEx budgets, other costs, uh, especially those that we're looking at in the context of 2050, still need to go through the R & D phase.",
+      "hypothesis": "So we know some of the costs and they are included in our annual gatebikes budgets. Other costs, especially those that we're looking at in the context of 2050, still need to go through the R&D phase.",
+      "hypothesis_corrected": "So we know some of the costs and they are included in our annual gatebikes budgets. Other costs, especially those that we're looking at in the context of 2050, still need to go through the R&D phase."
+    },
+    {
+      "sample_id": "4468000_280",
+      "model_name": "tiny.en",
+      "utt_wer": 0.3182,
+      "raw_entity_f1": 0.6667,
+      "corrected_entity_f1": 1.0,
+      "reference": "We have, as I say, some headwinds on the CapEx, and we see some acceleration in terms of CapEx for the H2.",
+      "hypothesis": "So we have, as I say, some edge wins on the cap X, and we see some acceleration in terms of CapEx for EH2.",
+      "hypothesis_corrected": "So we have, as I say, some edge wins on the capex, and we see some acceleration in terms of CapEx for EH2."
+    },
+    {
+      "sample_id": "4473837_93",
+      "model_name": "base.en",
+      "utt_wer": 0.1642,
+      "raw_entity_f1": 0.6667,
+      "corrected_entity_f1": 1.0,
+      "reference": "So within operating cash flow in the period, the main two impacts therefore, are the higher CAPEX due to investment in type 31, uh, and other infrastructure investment within the nuclear sector, and two, the working capital outflow, which included about 75 inaudible reversal of the year end creditor stretch that we disclosed, uh, last year, as well as an increase in contract assets mainly in aviation.",
+      "hypothesis": "So within operating cash flow in the period, the main two impacts therefore are the higher cap X due to investment in Type 31 and other infrastructure investment within the nuclear sector and two the working capital outflow which included about 75 million pounds of reversal of the year end credit a stretch that we disclosed last year as well as an increasing contract assets mainly in aviation.",
+      "hypothesis_corrected": "So within operating cash flow in the period, the main two impacts therefore are the higher capex due to investment in Type 31 and other infrastructure investment within the nuclear sector and two the working capital outflow which included about 75 million pounds of reversal of the year end credit a stretch that we disclosed last year as well as an increasing contract assets mainly in aviation."
+    },
+    {
+      "sample_id": "4463259_174",
+      "model_name": "base.en",
+      "utt_wer": 0.3158,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 1.0,
+      "reference": "you know, if there is an increase, can you talk about where the incremental capex is going, in, in\u2026",
+      "hypothesis": "if there is an increase, can you talk about where the incremental cap X is going in L. out.",
+      "hypothesis_corrected": "if there is an increase, can you talk about where the incremental capex is going in L. out."
+    },
+    {
+      "sample_id": "4448760_6",
+      "model_name": "tiny.en",
+      "utt_wer": 0.4286,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 1.0,
+      "reference": "Details of calculations of non GAAP measures, such as ROAA and ROAE among others, are explained when required in this report.",
+      "hypothesis": "Details of calculations of non-gap measures such as R-O-A-A and R-O-A-E among others are explained when required in this report.",
+      "hypothesis_corrected": "Details of calculations of non-gaap measures such as R-O-A-A and R-O-A-E among others are explained when required in this report."
+    },
+    {
+      "sample_id": "4448760_6",
+      "model_name": "base.en",
+      "utt_wer": 0.0476,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 1.0,
+      "reference": "Details of calculations of non GAAP measures, such as ROAA and ROAE among others, are explained when required in this report.",
+      "hypothesis": "Details of calculations of non-GAP measures such as ROAA and ROAE, among others, are explained when required in this report.",
+      "hypothesis_corrected": "Details of calculations of non-gaap measures such as ROAA and ROAE, among others, are explained when required in this report."
+    },
+    {
+      "sample_id": "4483296_18",
+      "model_name": "base.en",
+      "utt_wer": 0.1111,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 1.0,
+      "reference": "Today's comments include reference to non GAAP financial measures.",
+      "hypothesis": "Today's comments include reference to non-GAP financial measures.",
+      "hypothesis_corrected": "Today's comments include reference to non-gaap financial measures."
+    },
+    {
+      "sample_id": "4483296_562",
+      "model_name": "tiny.en",
+      "utt_wer": 0.5161,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 1.0,
+      "reference": "So, yeah, part, part of that's, uh, uh, part, part of that 160 is one time OPEX from some smaller write-downs of, o- o- of, of a number of things.",
+      "hypothesis": "So yeah, part of that one 60 is one time op-ex from some smaller right downs of a number of things.",
+      "hypothesis_corrected": "So yeah, part of that one 60 is one time opex from some smaller right downs of a number of things."
+    },
+    {
+      "sample_id": "4483296_562",
+      "model_name": "base.en",
+      "utt_wer": 0.4194,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 1.0,
+      "reference": "So, yeah, part, part of that's, uh, uh, part, part of that 160 is one time OPEX from some smaller write-downs of, o- o- of, of a number of things.",
+      "hypothesis": "So yeah, part of that 160 is one time op-ex from some smaller write downs of a number of things.",
+      "hypothesis_corrected": "So yeah, part of that 160 is one time opex from some smaller write downs of a number of things."
+    },
+    {
+      "sample_id": "4483296_557",
+      "model_name": "tiny.en",
+      "utt_wer": 0.2105,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 1.0,
+      "reference": "Um, and then just one other question on, um, the OPEX in the quarter, obviously, it was up sequentially.",
+      "hypothesis": "And then just one other question on the op-ex in the quarter. Obviously it was up sequentially.",
+      "hypothesis_corrected": "And then just one other question on the opex in the quarter. Obviously it was up sequentially."
+    },
+    {
+      "sample_id": "4483296_561",
+      "model_name": "base.en",
+      "utt_wer": 1.8276,
+      "raw_entity_f1": 0.6667,
+      "corrected_entity_f1": 1.0,
+      "reference": "There's, there's deferred tax adjustments, there, there's life phone inventory changes, but there's, there's, there's also, I'd say $60 million of OPEX in the upstream included in that number.",
+      "hypothesis": "there's deferred tax adjustments, there's life-own inventory changes. But there's also, I'd say, $60 million of op-ex in the upstream included in that number. So you can see that there's a lot of information about the amount of information you can see. And you can see that there's a lot of information about the amount of information you can see. And you can see that there's a lot of information",
+      "hypothesis_corrected": "there's deferred tax adjustments, there's life-own inventory changes. But there's also, I'd say, $60 million of opex in the upstream included in that number. So you can see that there's a lot of information about the amount of information you can see. And you can see that there's a lot of information about the amount of information you can see. And you can see that there's a lot of information"
+    },
+    {
+      "sample_id": "4474955_20",
+      "model_name": "tiny.en",
+      "utt_wer": 0.6,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 0.6667,
+      "reference": "Qudian's press release contains a reconciliation of the unaudited non- GAAP measures to the unaudited most directly comparable GAAP measures.",
+      "hypothesis": "to the first release contents or reconciliation of the unaudited non-gap measures to the unaudited most directly comparable gap measures. We're going to do this.",
+      "hypothesis_corrected": "to the first release contents or reconciliation of the unaudited non-gaap measures to the unaudited most directly comparable gap measures. We're going to do this."
+    },
+    {
+      "sample_id": "4474327_55",
+      "model_name": "tiny.en",
+      "utt_wer": 0.4615,
+      "raw_entity_f1": 0.0,
+      "corrected_entity_f1": 1.0,
+      "reference": "Just a note on CapEx, we spent \u00a3125 million in the first half.",
+      "hypothesis": "Just to know on Cap X we spend \u00a3125,000 in the first half.",
+      "hypothesis_corrected": "Just to know on capex we spend \u00a3125,000 in the first half."
+    },
+    {
+      "sample_id": "4470570_304",
+      "model_name": "tiny.en",
+      "utt_wer": 0.2143,
+      "raw_entity_f1": 0.8,
+      "corrected_entity_f1": 1.0,
+      "reference": "And then if I may, uh, squeeze one more question there, um, maybe, maybe you answered this before, but have you given any cap ex guidance for 2022?",
+      "hypothesis": "And if I may squeeze one more question there, maybe you answered this before, but have you given any capex guidance for 2022?",
+      "hypothesis_corrected": "And if I may squeeze one more question there, maybe you answered this before, but have you given any capex guidance for 2022?"
+    },
+    {
+      "sample_id": "4470570_304",
+      "model_name": "base.en",
+      "utt_wer": 0.2143,
+      "raw_entity_f1": 0.8,
+      "corrected_entity_f1": 1.0,
+      "reference": "And then if I may, uh, squeeze one more question there, um, maybe, maybe you answered this before, but have you given any cap ex guidance for 2022?",
+      "hypothesis": "And then if I may squeeze one more question there, maybe you answered this before, but have you given any CAPEX guidance for 2022? Yeah.",
+      "hypothesis_corrected": "And then if I may squeeze one more question there, maybe you answered this before, but have you given any CAPEX guidance for 2022? Yeah."
+    },
+    {
+      "sample_id": "4483320_420",
+      "model_name": "base.en",
+      "utt_wer": 0.0882,
+      "raw_entity_f1": 0.8571,
+      "corrected_entity_f1": 1.0,
+      "reference": "We've been through the OPEX which is slightly up $3.60 for this year but dropping down to $3.10 again in 2023, when we have a full year worth of phase 2 inaudible.",
+      "hypothesis": "We've been through the Op-X which is slightly up $3.60 for this year but dropping down to $3.10 again in 2023 when we have a full year worth of Phase 2.",
+      "hypothesis_corrected": "We've been through the opex which is slightly up $3.60 for this year but dropping down to $3.10 again in 2023 when we have a full year worth of Phase 2."
+    }
+  ],
+  "demo_clips_saved": 3
+}

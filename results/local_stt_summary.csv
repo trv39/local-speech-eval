@@ -1,0 +1,8 @@
+engine,model_name,compute_type,device,dataset,noise_type,snr_label,vad_enabled,utterances,total_audio_sec,total_vad_sec,total_stt_sec,mean_speech_ratio,corpus_wer,corpus_cer,substitutions,deletions,insertions,ref_words,corpus_rtf,p50_rtf,p95_rtf,baseline_rss_mb,peak_rss_mb,rss_delta_mb,platform
+mlx-whisper,tiny.en,fp16,apple_silicon_gpu,librispeech_clean,none,clean,False,100,670.57,0.0,3.822,1.0,0.0578,0.0237,87,8,13,1870,0.0057,0.0062,0.0097,99.5,427.8,328.4,Darwin-arm64
+mlx-whisper,tiny.en,fp16,apple_silicon_gpu,librispeech_clean,none,clean,True,100,670.57,1.435,4.071,0.9023,0.0572,0.0225,84,8,15,1870,0.0082,0.0084,0.0121,99.3,625.3,526.0,Darwin-arm64
+mlx-whisper,base.en,fp16,apple_silicon_gpu,librispeech_clean,none,clean,False,100,670.57,0.0,6.511,1.0,0.0428,0.0184,62,8,10,1870,0.0097,0.0103,0.017,99.5,660.8,561.3,Darwin-arm64
+faster-whisper,tiny.en,int8,cpu_4t,librispeech_clean,none,clean,False,100,670.57,0.0,14.175,1.0,0.0572,0.0233,87,7,13,1870,0.0211,0.0255,0.0496,99.6,465.5,366.0,Darwin-arm64
+faster-whisper,base.en,int8,cpu_4t,librispeech_clean,none,clean,False,100,670.57,0.0,29.891,1.0,0.0465,0.0202,67,9,11,1870,0.0446,0.0525,0.1124,99.6,737.7,638.1,Darwin-arm64
+mlx-whisper,small.en,fp16,apple_silicon_gpu,librispeech_clean,none,clean,False,100,670.57,0.0,17.057,1.0,0.0369,0.0144,58,5,6,1870,0.0254,0.0283,0.047,99.5,1396.5,1297.0,Darwin-arm64
+faster-whisper,small.en,int8,cpu_4t,librispeech_clean,none,clean,False,100,670.57,0.0,95.945,1.0,0.038,0.0148,60,5,6,1870,0.1431,0.1773,0.3626,99.4,1454.4,1355.0,Darwin-arm64

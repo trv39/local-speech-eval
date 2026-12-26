@@ -1,0 +1,7 @@
+filename,sample_id,dataset,snr_label,noise_type,transcript
+librispeech_clean_clean.wav,6930-75918-0000,librispeech_clean,clean,none,CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS
+librispeech_clean_20dB.wav,6930-75918-0000,librispeech_clean,20dB,white,CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS
+librispeech_clean_10dB.wav,6930-75918-0000,librispeech_clean,10dB,white,CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS
+librispeech_clean_5dB.wav,6930-75918-0000,librispeech_clean,5dB,white,CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS
+librispeech_clean_0dB.wav,6930-75918-0000,librispeech_clean,0dB,white,CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS
+librispeech_other_clean.wav,7902-96591-0000,librispeech_other,clean,none,I AM FROM THE CUTTER LYING OFF THE COAST

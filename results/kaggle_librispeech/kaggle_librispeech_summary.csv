@@ -1,0 +1,15 @@
+engine,model_name,compute_type,device,dataset,noise_type,snr_label,vad_enabled,utterances,total_audio_sec,total_vad_sec,total_stt_sec,mean_speech_ratio,corpus_wer,corpus_cer,substitutions,deletions,insertions,ref_words,corpus_rtf,p50_rtf,p95_rtf,platform
+faster-whisper,tiny.en,float16,Tesla T4,librispeech_clean,none,clean,False,2620,19452.48,0.0,143.125,1.0,0.0646,0.0268,2626,352,421,52576,0.0074,0.0081,0.0123,Linux-x86_64
+faster-whisper,tiny.en,float16,Tesla T4,librispeech_clean,white,20dB,False,2620,19452.48,0.0,142.792,1.0,0.0796,0.0352,3132,482,569,52576,0.0073,0.008,0.0124,Linux-x86_64
+faster-whisper,tiny.en,float16,Tesla T4,librispeech_clean,white,10dB,False,2620,19452.48,0.0,142.842,1.0,0.1401,0.07,5562,681,1122,52576,0.0073,0.008,0.0123,Linux-x86_64
+faster-whisper,tiny.en,float16,Tesla T4,librispeech_clean,white,5dB,False,2620,19452.48,0.0,141.974,1.0,0.2469,0.1361,9980,1145,1856,52576,0.0073,0.008,0.0123,Linux-x86_64
+faster-whisper,tiny.en,float16,Tesla T4,librispeech_clean,white,0dB,False,2620,19452.48,0.0,145.029,1.0,0.4959,0.3085,19325,2122,4623,52576,0.0075,0.0081,0.0125,Linux-x86_64
+faster-whisper,tiny.en,float16,Tesla T4,librispeech_clean,white,10dB,True,2620,19452.48,231.507,154.054,0.8122,0.1519,0.0766,6048,740,1200,52576,0.0198,0.0215,0.0277,Linux-x86_64
+faster-whisper,tiny.en,float16,Tesla T4,librispeech_clean,white,0dB,True,2620,19452.48,226.985,154.1,0.7789,0.5446,0.3485,20204,3241,5190,52576,0.0196,0.0211,0.0274,Linux-x86_64
+faster-whisper,tiny.en,float16,Tesla T4,librispeech_other,none,clean,False,2939,19229.57,0.0,145.982,1.0,0.1519,0.0749,5922,697,1334,52343,0.0076,0.0082,0.0121,Linux-x86_64
+faster-whisper,base.en,float16,Tesla T4,librispeech_clean,none,clean,False,2620,19452.48,0.0,206.963,1.0,0.0492,0.0206,1981,291,317,52576,0.0106,0.0117,0.0192,Linux-x86_64
+faster-whisper,base.en,float16,Tesla T4,librispeech_clean,white,20dB,False,2620,19452.48,0.0,202.155,1.0,0.0557,0.0235,2290,313,327,52576,0.0104,0.0116,0.0185,Linux-x86_64
+faster-whisper,base.en,float16,Tesla T4,librispeech_clean,white,10dB,False,2620,19452.48,0.0,201.746,1.0,0.0939,0.044,3844,447,647,52576,0.0104,0.0115,0.0184,Linux-x86_64
+faster-whisper,base.en,float16,Tesla T4,librispeech_clean,white,5dB,False,2620,19452.48,0.0,199.664,1.0,0.1597,0.0847,6644,741,1009,52576,0.0103,0.0114,0.0183,Linux-x86_64
+faster-whisper,base.en,float16,Tesla T4,librispeech_clean,white,0dB,False,2620,19452.48,0.0,201.59,1.0,0.3367,0.2014,13350,1747,2603,52576,0.0104,0.0114,0.0186,Linux-x86_64
+faster-whisper,base.en,float16,Tesla T4,librispeech_other,none,clean,False,2939,19229.57,0.0,215.019,1.0,0.1201,0.0592,4544,562,1180,52343,0.0112,0.0122,0.0188,Linux-x86_64
