@@ -1,5 +1,8 @@
 # Local Speech-to-Text, Audio Robustness & Low-Latency TTS Evaluation
 
+![Unit Tests](https://github.com/trv39/local-speech-eval/actions/workflows/ci.yml/badge.svg)
+[Live Interactive Report & Audio Demos](https://trv39.github.io/local-speech-eval/)
+
 A modular, reproducible speech AI evaluation suite and end-to-end local voice analytics pipeline benchmarked across **62,949 utterances (~126.2 hours of audio)** on Apple Silicon (`arm64`) and Kaggle NVIDIA Tesla T4 GPU.
 
 > **Interactive Report & Playable Audio Samples:** Open [`docs/index.html`](docs/index.html) locally (or view via GitHub Pages on `/docs`). Full verified tables and methodology are documented in [`METRICS.md`](METRICS.md).
