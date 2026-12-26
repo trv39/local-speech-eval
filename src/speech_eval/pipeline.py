@@ -49,7 +49,7 @@ def build_spoken_summary(
         parts.append(f"Key metrics referenced: {', '.join(grouped['METRIC'][:5])}.")
     if grouped["CURRENCY"]:
         spoken_curr = [
-            f"{c[1:]} dollars" if c.startswith("$") else c for c in grouped["CURRENCY"][:4]
+            (f"{c[1:]} dollars" if c.startswith("$") else (f"{c[1:]} euros" if c.startswith("€") else (f"{c[1:]} pounds" if c.startswith("£") else c))) for c in grouped["CURRENCY"][:4]
         ]
         parts.append(f"Monetary figures: {', '.join(spoken_curr)}.")
     if grouped["PERCENT"]:

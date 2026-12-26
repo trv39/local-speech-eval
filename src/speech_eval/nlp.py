@@ -5,6 +5,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 FINANCIAL_CORRECTION_RULES: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\b(?:evda|ebida|ebita)\b", re.IGNORECASE), "ebitda"),
     (re.compile(r"\b(?:e[\s\-]?bit[\s\-]?da|ebit[\s\-]+da|e[\s\-]?b[\s\-]?i[\s\-]?t[\s\-]?d[\s\-]?a)\b", re.IGNORECASE), "ebitda"),
     (re.compile(r"\bnon[\s\-]+(?:gap|g\s*a\s*a\s*p)\b", re.IGNORECASE), "non-gaap"),
     (re.compile(r"\bg\s+a\s+a\s+p\b", re.IGNORECASE), "gaap"),
@@ -49,11 +50,11 @@ _MAGNITUDE_MAP = {
 }
 
 _CURRENCY_SYMBOL_RE = re.compile(
-    r"\$\s*(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s*(thousand|million|billion|trillion|bn|mm|k|m|b|t)\b)?",
+    r"([\$€£])\s*(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s*(thousand|million|billion|trillion|bn|mm|k|m|b|t)\b)?",
     re.IGNORECASE,
 )
 _CURRENCY_WORD_RE = re.compile(
-    r"\b(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:(thousand|million|billion|trillion)\s+)?(?:u\.?s\.?\s*)?dollars?\b",
+    r"\b(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:(thousand|million|billion|trillion)\s+)?(u\.?s\.?\s*dollars?|dollars?|euros?|pounds?)\b",
     re.IGNORECASE,
 )
 _PERCENT_RE = re.compile(
@@ -137,18 +138,17 @@ def extract_financial_entities(text: str) -> list[tuple[str, str]]:
     lowered = text.lower()
 
     for m in _CURRENCY_SYMBOL_RE.finditer(lowered):
-        num = _normalize_number(m.group(1))
-        mag_raw = m.group(2)
-        mag = _MAGNITUDE_MAP.get(mag_raw.lower(), "") if mag_raw else ""
-        val = f"${num} {mag}".strip()
-        entities.append(("CURRENCY", val))
+        sym = m.group(1)
+        num = _normalize_number(m.group(2))
+        mag = _MAGNITUDE_MAP.get(m.group(3).lower(), "") if m.group(3) else ""
+        entities.append(("CURRENCY", f"{sym}{num} {mag}".strip()))
 
     for m in _CURRENCY_WORD_RE.finditer(lowered):
         num = _normalize_number(m.group(1))
-        mag_raw = m.group(2)
-        mag = _MAGNITUDE_MAP.get(mag_raw.lower(), "") if mag_raw else ""
-        val = f"${num} {mag}".strip()
-        entities.append(("CURRENCY", val))
+        mag = _MAGNITUDE_MAP.get(m.group(2).lower(), "") if m.group(2) else ""
+        unit = m.group(3).lower()
+        sym = "€" if "euro" in unit else ("£" if "pound" in unit else "$")
+        entities.append(("CURRENCY", f"{sym}{num} {mag}".strip()))
 
     for m in _PERCENT_RE.finditer(lowered):
         num = _normalize_number(m.group(1))

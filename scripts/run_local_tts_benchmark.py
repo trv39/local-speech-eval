@@ -76,12 +76,50 @@ DEFAULT_PROMPTS: list[dict[str, str]] = [
 ]
 
 
+def _upsert_csv_rows(
+    path: Path,
+    new_rows: list[dict[str, object]],
+    key_fields: tuple[str, ...],
+    fresh: bool = False,
+) -> list[dict[str, object]]:
+    existing: list[dict[str, object]] = []
+    if not fresh and path.exists():
+        with path.open("r", newline="", encoding="utf-8") as handle:
+            existing = list(csv.DictReader(handle))
+
+    new_keys = {tuple(str(r[k]) for k in key_fields) for r in new_rows}
+    merged = [r for r in existing if tuple(str(r.get(k, "")) for k in key_fields) not in new_keys]
+    merged.extend(new_rows)
+
+    mode_order = {"whole": 0, "sentence_stream": 1}
+    bucket_order = {"short": 0, "medium": 1, "long": 2}
+    if "length_bucket" in key_fields and "mode" in key_fields:
+        merged.sort(
+            key=lambda r: (
+                mode_order.get(str(r.get("mode", "")), 9),
+                bucket_order.get(str(r.get("length_bucket", "")), 9),
+                str(r.get("prompt_id", "")),
+                int(r.get("repeat", 0)) if str(r.get("repeat", "")).isdigit() else 0,
+            )
+        )
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fieldnames = list(new_rows[0].keys())
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(merged)
+    return merged
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Benchmark local Kokoro-ONNX TTS TTFA, RTF, and Peak RSS.")
     parser.add_argument("--variant", choices=["int8", "fp16", "fp32"], default="int8")
     parser.add_argument("--voice", default="af_sarah")
     parser.add_argument("--speed", type=float, default=1.0)
+    parser.add_argument("--modes", nargs="+", choices=["whole", "sentence_stream"], default=["whole", "sentence_stream"])
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--fresh", action="store_true", help="Overwrite existing CSVs instead of upserting by mode.")
     parser.add_argument("--cache-dir", type=Path, default=Path("data/cache/kokoro"))
     parser.add_argument("--out-dir", type=Path, default=Path("results/local_tts"))
     return parser.parse_args()
@@ -89,14 +127,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    print(f"Ensuring Kokoro-ONNX assets ({args.variant}) in {args.cache_dir}...", flush=True)
     model_path, voices_path = ensure_kokoro_assets(args.cache_dir, variant=args.variant)
-    print(
-        f"Loaded {model_path.name} ({model_path.stat().st_size / (1024 * 1024):.1f} MB) + "
-        f"{voices_path.name} ({voices_path.stat().st_size / (1024 * 1024):.1f} MB)",
-        flush=True,
-    )
-
     backend = KokoroTTSBackend(
         model_path=model_path,
         voices_path=voices_path,
@@ -112,7 +143,7 @@ def main() -> None:
     saved_buckets: set[str] = set()
     demo_meta: list[dict[str, str]] = []
 
-    for mode in ("whole", "sentence_stream"):
+    for mode in args.modes:
         for prompt in DEFAULT_PROMPTS:
             for rep in range(1, args.repeats + 1):
                 res = backend.benchmark_prompt(
@@ -150,15 +181,19 @@ def main() -> None:
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     runs_csv = args.out_dir / f"local_tts_runs_{args.variant}.csv"
-    with runs_csv.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(raw_rows[0].keys()))
-        writer.writeheader()
-        writer.writerows(raw_rows)
+    _upsert_csv_rows(
+        runs_csv,
+        raw_rows,
+        key_fields=("model_variant", "mode", "length_bucket", "prompt_id", "repeat"),
+        fresh=args.fresh,
+    )
 
     summary_rows: list[dict[str, object]] = []
-    for mode in ("whole", "sentence_stream"):
+    for mode in args.modes:
         for bucket in ("short", "medium", "long"):
             subset = [r for r in raw_rows if r["mode"] == mode and r["length_bucket"] == bucket]
+            if not subset:
+                continue
             ttfas = [float(r["ttfa_sec"]) for r in subset]
             totals = [float(r["total_sec"]) for r in subset]
             rtfs = [float(r["rtf"]) for r in subset]
@@ -189,18 +224,18 @@ def main() -> None:
             )
 
     summary_csv = args.out_dir / f"local_tts_summary_{args.variant}.csv"
-    with summary_csv.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(summary_rows[0].keys()))
-        writer.writeheader()
-        writer.writerows(summary_rows)
+    _upsert_csv_rows(
+        summary_csv,
+        summary_rows,
+        key_fields=("model_variant", "mode", "length_bucket"),
+        fresh=args.fresh,
+    )
 
     if demo_meta:
         with (demo_dir / "tts_demo_manifest.csv").open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=list(demo_meta[0].keys()))
             writer.writeheader()
             writer.writerows(demo_meta)
-
-    print(f"Saved summary to {summary_csv}")
 
 
 if __name__ == "__main__":

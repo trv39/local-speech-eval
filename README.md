@@ -2,7 +2,7 @@
 
 A modular, reproducible speech AI evaluation suite and end-to-end local voice analytics pipeline benchmarked across **62,949 utterances (~126.2 hours of audio)** on Apple Silicon (`arm64`) and Kaggle NVIDIA Tesla T4 GPU.
 
-> **Interactive Report & Playable Audio Samples:** Open [`docs/index.html`](docs/index.html) locally (or enable GitHub Pages on `/docs`). Full verified tables and caveats are documented in [`METRICS.md`](METRICS.md).
+> **Interactive Report & Playable Audio Samples:** Open [`docs/index.html`](docs/index.html) locally (or view via GitHub Pages on `/docs`). Full verified tables and methodology are documented in [`METRICS.md`](METRICS.md).
 
 ## Key Engineering Findings
 
@@ -11,8 +11,8 @@ A modular, reproducible speech AI evaluation suite and end-to-end local voice an
 3. **VAD Is Not a Free Lunch Under Heavy Noise:** Sweeping Silero VAD thresholds (`0.30` / `0.50` / `0.70`) at 0 dB white noise showed aggressive filtering clipped quiet speech edges (`speech_ratio` dropped to `0.758`), pushing `base.en` deletions from `78` to `130` and WER from `24.49%` (no VAD) to `31.18%`.
 4. **Headline WER Hides Downstream Financial NLP Quality:** Across all **57,390 Earnings-22 utterances** (`18,171` financial entities), `tiny.en` (`29.90%` WER) and `base.en` (`29.87%` WER) look tied on WER, yet `base.en` beat `tiny.en` by **+3.87 F1 points** on financial entity extraction (`85.46%` vs. `81.59%`). Entity F1 drops monotonically from **98.43%** (`0%` WER) to **65.15%** (`>35%` WER).
 5. **Pairing Gentle VAD With Post-Decode Loop Trimming Cuts Hallucinations:** On a 200-clip Earnings-22 audit, gentle VAD (`0.35`) boosted entity F1 (+1.66 pts) but triggered a Whisper repetition loop; adding `trim_repetition_loops` eliminated loops, cut insertions by **-15.4%** (`104` -> `88`), and achieved the lowest WER (`19.27%`).
-6. **Sentence-Chunked TTS Streaming Cuts TTFA by 85.8%:** On local `kokoro-onnx` (`int8`, 108.8 MB), sentence-level chunking reduced median Time-to-First-Audio on ~37s summaries from **3.223s to 0.459s** (`7.0x` faster) while staying >10x real-time (`0.0938` RTF).
-7. **Sub-Second End-to-End Local Voice Pipeline (<1 GB RAM):** Wiring `WAV -> Silero VAD (0.35) -> mlx-whisper (base.en) -> Loop Trim + Financial NLP -> Kokoro-ONNX (int8)` achieved **629.5–678.1 ms E2E TTFA** across 8.8s–13.3s earnings clips (`959–982 MB` Peak RSS), showing TTS first-chunk synthesis (~80% of TTFA) is the primary latency bottleneck.
+6. **Sentence-Chunked TTS Streaming Cuts Both TTFA (-85.9%) and Peak RAM (-32.3%):** In isolated-process Apple Silicon benchmarks on `kokoro-onnx` (`int8`, 108.8 MB), sentence-level chunking cut median TTFA on ~37s summaries from **3.336s to 0.472s** (`7.1x` faster) *and* reduced Peak RSS from **1,353.5 MB to 916.0 MB** (`0.0961` RTF), while maintaining **5.02% round-trip intelligibility WER** (`4.11%` CER) when transcribed back through `mlx-whisper base.en`.
+7. **Sub-Second End-to-End Local Voice Pipeline (<1 GB RAM):** Wiring `WAV -> Silero VAD (0.35) -> mlx-whisper (base.en) -> Loop Trim + Multi-Currency Financial NLP -> Kokoro-ONNX (int8)` achieved **629.6–679.4 ms E2E TTFA** across 8.8s–13.3s earnings clips (`962–983 MB` Peak RSS), showing TTS first-chunk synthesis (~80% of TTFA) is the primary latency bottleneck.
 
 ## Visual Benchmarks
 
@@ -35,39 +35,43 @@ A modular, reproducible speech AI evaluation suite and end-to-end local voice an
 
 ```text
 local-speech-eval/
+├── .github/workflows/ci.yml  # GitHub Actions pytest CI
 ├── src/speech_eval/
-│   ├── audio.py          # 16kHz mono float32 prep, deterministic white/pink SNR noise
-│   ├── metrics.py        # Transcript normalization, utterance/corpus micro WER, CER, RTF
-│   ├── vad.py            # Silero VAD (ONNX) wrapper, segment merging, speech ratio
-│   ├── data_loader.py    # Streaming HF loader (Audio decode=False) + local manifest I/O
-│   ├── stt.py            # mlx-whisper (Metal GPU) & faster-whisper (CPU/CUDA) backends
-│   ├── nlp.py            # Financial entity extraction & conservative post-processing
-│   ├── diagnostics.py    # Whisper n-gram repetition-loop detector & trimmer
-│   ├── benchmark.py      # Shared evaluation harness & summary CSV upserts
-│   ├── tts.py            # Kokoro-ONNX backend, whole vs. sentence-stream TTFA profiler
-│   └── pipeline.py       # End-to-end local WAV -> VAD -> STT -> NLP -> TTS pipeline
-├── scripts/              # Reproducible local CLI benchmarks, pipeline runner & report builder
-├── notebooks/            # Self-contained Kaggle GPU sweep scripts (LibriSpeech & Earnings-22)
-├── tests/                # 44 pytest unit tests covering all modules
-├── results/              # Verified CSV summaries & demo audio manifests
-├── docs/                 # GitHub Pages interactive report (index.html, PNGs, playable WAVs)
-└── METRICS.md            # Complete metric tables & methodological caveats
+│   ├── audio.py              # 16kHz mono float32 prep, deterministic white/pink SNR noise
+│   ├── metrics.py            # Transcript normalization, utterance/corpus micro WER, CER, RTF
+│   ├── vad.py                # Silero VAD (ONNX) wrapper, segment merging, speech ratio
+│   ├── data_loader.py        # Streaming HF loader (Audio decode=False) + local manifest I/O
+│   ├── stt.py                # mlx-whisper (Metal GPU) & faster-whisper (CPU/CUDA) backends
+│   ├── nlp.py                # Multi-currency financial entity extraction & term normalization
+│   ├── diagnostics.py        # Whisper n-gram repetition-loop detector & trimmer
+│   ├── benchmark.py          # Shared evaluation harness & summary CSV upserts
+│   ├── tts.py                # Kokoro-ONNX backend, whole vs. sentence-stream TTFA profiler
+│   └── pipeline.py           # End-to-end local WAV -> VAD -> STT -> NLP -> TTS pipeline
+├── scripts/                  # Reproducible local CLI benchmarks, intelligibility, pipeline & reports
+├── notebooks/                # Self-contained Kaggle GPU sweep scripts (LibriSpeech & Earnings-22)
+├── tests/                    # 46 pytest unit tests covering all modules
+├── results/                  # Verified CSV summaries & demo audio manifests
+├── docs/                     # GitHub Pages interactive report (index.html, PNGs, playable WAVs)
+├── METRICS.md                # Complete metric tables & methodology
+└── LICENSE                   # MIT License
 ```
 
 ## Quickstart (Apple Silicon / Python 3.12)
 
 ```zsh
-# 1. Install dependencies & run the full 44-test suite
+# 1. Install dependencies & run the full 46-test suite
 pip install -r requirements.txt
 pytest -v
 
 # 2. Prepare the lightweight 100-clip local LibriSpeech subset (~20 MB)
 python scripts/prepare_local_subset.py --dataset librispeech_clean --limit 100
 
-# 3. Run local STT, noise/VAD ablation, and TTS benchmarks
+# 3. Run local STT, noise/VAD ablation, TTS latency & round-trip intelligibility benchmarks
 python scripts/run_local_stt_benchmark.py --engine mlx-whisper --model base.en --snrs clean
 python scripts/run_noise_vad_ablation.py
-python scripts/run_local_tts_benchmark.py --variant int8 --repeats 3
+python scripts/run_local_tts_benchmark.py --variant int8 --modes whole --repeats 3 --fresh
+python scripts/run_local_tts_benchmark.py --variant int8 --modes sentence_stream --repeats 3
+python scripts/run_tts_intelligibility.py --tts-variant int8 --stt-engine mlx-whisper --stt-model base.en
 
 # 4. Run the end-to-end local voice analytics pipeline on any WAV clip
 python scripts/run_voice_pipeline.py \

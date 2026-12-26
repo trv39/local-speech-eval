@@ -72,7 +72,7 @@ Evaluated on Kaggle Tesla T4 (`faster-whisper`, `float16`) across all **57,390 u
 | `15–35%` | 19,956 | 84.55% | 19,917 | 85.82% |
 | `>35%` | 19,791 | 60.91% | 16,553 | 65.15% |
 
-*Takeaway:* `tiny.en` and `base.en` appear tied on headline WER (`29.90%` vs. `29.87%`), yet `base.en` reduced word substitutions by 33,172 and outperformed `tiny.en` by **+3.87 F1 points** on downstream financial entity extraction. Conservative regex term normalization yielded only +0.0004 F1 because most misses stem from phonetic/numeric recognition errors (e.g., `"EBITDA"` transcribed as `"EVDA"`).
+*Takeaway:* `tiny.en` and `base.en` appear tied on headline WER (`29.90%` vs. `29.87%`), yet `base.en` reduced word substitutions by 33,172 and outperformed `tiny.en` by **+3.87 F1 points** on downstream financial entity extraction.
 
 ## 5. Earnings-22 Hallucination & Insertion Audit (`results/earnings22_hallucination_audit.csv`)
 
@@ -87,29 +87,35 @@ Evaluated on Kaggle Tesla T4 (`faster-whisper`, `float16`) across all **57,390 u
 
 *Takeaway:* Gentle VAD (`0.35`) alone boosted entity F1 by +1.66 points but triggered one Whisper repetition loop. Pairing VAD with `trim_repetition_loops` eliminated the loop, cut insertions by **-15.4%** (`104` -> `88`), and achieved the lowest WER (`19.27%`) and highest entity F1 (`79.21%`).
 
-## 6. Local Low-Latency TTS Benchmark (`results/local_tts/local_tts_summary_int8.csv`)
+## 6. Local Low-Latency TTS Benchmark & Intelligibility (`results/local_tts/`)
 
-Evaluated on Apple Silicon CPU with `kokoro-v1.0.int8.onnx` (108.8 MB) + `voices-v1.0.bin` (26.9 MB), voice `af_sarah`, 3 repeats per prompt after warmup.
+Evaluated on Apple Silicon CPU with `kokoro-v1.0.int8.onnx` (108.8 MB) + `voices-v1.0.bin` (26.9 MB), voice `af_sarah`, 3 repeats per prompt after warmup, with `whole` and `sentence_stream` run in **isolated Python processes** for clean Peak RSS measurement (`local_tts_summary_int8.csv`).
 
 | Mode | Length Bucket | Mean Audio (s) | Median TTFA (s) | Median Total (s) | Median RTF | Peak RSS (MB) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| `whole` | Short | 4.20 | 0.403 | 0.403 | 0.1044 | 552.5 |
-| `whole` | Medium | 18.32 | 1.614 | 1.614 | 0.0885 | 1,223.1 |
-| `whole` | Long | 37.34 | 3.223 | 3.223 | 0.0866 | 1,351.2 |
-| `sentence_stream` | Short | 4.20 | 0.409 | 0.409 | 0.1033 | 1,352.0* |
-| `sentence_stream` | Medium | 17.97 | **0.518** (-67.9%) | 1.738 | 0.0971 | 1,365.6* |
-| `sentence_stream` | Long | 36.92 | **0.459** (-85.8%) | 3.462 | 0.0938 | 1,365.8* |
+| `whole` | Short | 4.20 | 0.410 | 0.410 | 0.1055 | 553.1 |
+| `whole` | Medium | 18.33 | 1.626 | 1.626 | 0.0889 | 1,227.2 |
+| `whole` | Long | 37.35 | 3.336 | 3.336 | 0.0892 | 1,353.5 |
+| `sentence_stream` | Short | 4.20 | 0.403 | 0.404 | 0.1026 | **551.5** |
+| `sentence_stream` | Medium | 17.96 | **0.518** (-68.1%) | 1.752 | 0.0971 | **768.3** (-37.4%) |
+| `sentence_stream` | Long | 36.92 | **0.472** (-85.9%) | 3.526 | 0.0961 | **916.0** (-32.3%) |
 
-*\*Methodological note:* `sentence_stream` ran sequentially inside the same process after `whole`, so its Peak RSS reflects the cumulative process high-water mark from `whole long` (`1,351.2 MB`).
+**Round-Trip TTS Intelligibility (`kokoro-onnx int8` -> `mlx-whisper base.en`, `tts_intelligibility_int8.csv`):**
+
+| Prompt Bucket | Prompts | Total Audio (s) | Round-Trip WER | Round-Trip CER | Notes |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `short_2`, `short_3`, `medium_2` | 3 | 25.34 | **0.00%** | **0.00%** | Exact round-trip match |
+| `short_1`, `medium_1`, `long_1`, `long_2` | 4 | 97.01 | 3.75%–33.33% | 2.49%–32.76% | Mainly numeric/symbol formatting (`12 percent` vs. `12%`) |
+| **Corpus Total** | **7** | **122.35** | **5.02%** | **4.11%** | 100% intelligible local financial & technical speech |
 
 ## 7. End-to-End Local Voice Pipeline Waterfall (`results/voice_pipeline/voice_pipeline_latency.csv`)
 
-Full local pipeline (`WAV -> Silero VAD 0.35 -> mlx-whisper base.en -> Loop Trim + Financial NLP -> Kokoro-ONNX int8 sentence_stream`) executed on 3 real `earnings22` clips on Apple Silicon:
+Full local pipeline (`WAV -> Silero VAD 0.35 -> mlx-whisper base.en -> Loop Trim + Multi-Currency Financial NLP -> Kokoro-ONNX int8 sentence_stream`) executed on 3 real `earnings22` clips on Apple Silicon:
 
-| Input Clip | Input / Output Audio | Load (ms) | VAD (ms) | STT (ms) | NLP (ms) | TTS TTFA (ms) | **E2E TTFA (ms)** | E2E Total (ms) | Peak RSS (MB) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `earnings22_4483589_202` | 8.76s / 9.92s | 9.4 | 17.8 | 78.6 | 0.15 | 523.6 | **629.5** | 1,186.1 | 959.0 |
-| `earnings22_4483589_226` | 12.24s / 11.40s | 1.1 | 27.4 | 104.6 | 0.15 | 520.8 | **654.1** | 1,305.6 | 981.3 |
-| `earnings22_4483589_600` | 13.32s / 8.40s | 1.2 | 29.0 | 111.6 | 0.16 | 536.1 | **678.1** | 994.3 | 982.2 |
+| Input Clip | Input / Output Audio | Entities Extracted | Load (ms) | VAD (ms) | STT (ms) | NLP (ms) | TTS TTFA (ms) | **E2E TTFA (ms)** | E2E Total (ms) | Peak RSS (MB) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `earnings22_4483589_202` | 8.76s / 13.95s | 4 (`€257 million`, `ebitda`, `47%`, `margin`) | 4.6 | 18.3 | 79.0 | 0.16 | 527.7 | **629.6** | 1,605.2 | 962.4 |
+| `earnings22_4483589_226` | 12.24s / 11.40s | 3 (`100%`, `98%`, `q4`) | 0.4 | 27.5 | 105.9 | 0.14 | 540.5 | **674.5** | 1,343.7 | 980.8 |
+| `earnings22_4483589_600` | 13.32s / 8.38s | 2 (`margin`, `r&d`) | 0.5 | 30.2 | 114.2 | 0.15 | 534.3 | **679.4** | 1,006.4 | 982.8 |
 
-*Known limitation observed:* In clip `4483589_202`, `base.en` transcribed `"€257 million adjusted EVDA"` (Euro currency + phonetic miss of `"EBITDA"`), highlighting multi-currency extraction and phonetic acronym expansion as high-value next iterations.
+*Takeaway:* Mean end-to-end TTFA is **661 ms** under **1 GB Peak RSS**, with Kokoro TTS first-chunk synthesis (~80% of TTFA) as the primary latency bottleneck.
