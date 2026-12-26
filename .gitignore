@@ -9,3 +9,4 @@ __pycache__/
 *.pth
 data/cache/
 data/samples/
+INTERVIEW_PREP.md
